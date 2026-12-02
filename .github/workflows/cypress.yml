@@ -2,31 +2,31 @@
 name: Cypress E2E Tests
 
 on:
-push:
-pull_request:
-workflow_dispatch:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 jobs:
-cypress-run:
-runs-on: ubuntu-latest
+  cypress-run:
+    runs-on: ubuntu-latest
 
-steps:
-- name: Checkout du code
-uses: actions/checkout@v4
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
 
-- name: Installation de Node.js
-uses: actions/setup-node@v4
-with:
-node-version: '22.20.0'
+      - name: Installation de Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
 
-- name: Installation de Yarn
-run: npm install -g yarn@1.22.22
+      - name: Installation de Yarn
+        run: npm install -g yarn@1.22.22
 
-- name: Execution des tests Cypress
-uses: cypress-io/github-action@v6
-with:
-install-command: yarn install --frozen-lockfile
-start: yarn dev
-wait-on: 'yarn wait-on --timeout 120000 http://localhost:3000 http://localhost:3001'
-browser: chrome
-record: false
+      - name: Execution des tests Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          install-command: yarn install --frozen-lockfile
+          start: yarn dev
+          wait-on: 'yarn wait-on --timeout 120000 http://localhost:3000 http://localhost:3001'
+          browser: chrome
+          record: false
