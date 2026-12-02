@@ -28,5 +28,5 @@ jobs:
           install-command: yarn install --frozen-lockfile
           start: yarn dev
           wait-on: 'yarn wait-on --timeout 120000 http://localhost:3000 http://localhost:3001'
-          browser: chrome
+          browser: electron
           record: false
